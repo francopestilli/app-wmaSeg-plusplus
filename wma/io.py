@@ -1,6 +1,8 @@
 """Tractography and atlas I/O."""
 
 import json
+import os
+
 import numpy as np
 import nibabel as nib
 
@@ -44,6 +46,25 @@ def save_tract_tck(fibers_3xN, path):
     streamlines = [f.T.astype(np.float32) for f in fibers_3xN]
     tractogram = nib.streamlines.Tractogram(streamlines, affine_to_rasmm=np.eye(4))
     nib.streamlines.save(nib.streamlines.TckFile(tractogram), path)
+
+
+def save_tcks(fg_classified, out_dir):
+    """Write non-empty tracts as a neuro/tcks dataset: out_dir/tcks/<name>.tck, and
+    out_dir/tcks.json listing each tract's name, file name and streamline count."""
+    tcks_dir = os.path.join(out_dir, "tcks")
+    os.makedirs(tcks_dir, exist_ok=True)
+    index = []
+    for fg in fg_classified:
+        if not fg["fibers"]:
+            continue
+        filename = f"{fg['name']}.tck"
+        save_tract_tck(fg["fibers"], os.path.join(tcks_dir, filename))
+        index.append({"name": fg["name"], "filename": filename, "nfibers": len(fg["fibers"])})
+        print(f"Saved {filename} ({len(fg['fibers'])} streamlines)")
+    if index:
+        with open(os.path.join(out_dir, "tcks.json"), "w") as f:
+            json.dump(index, f, indent=4)
+    return index
 
 
 def save_classification_json(classification, path):

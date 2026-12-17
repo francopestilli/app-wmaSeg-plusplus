@@ -85,7 +85,7 @@ bl dataset download <dataset-id> && mv <dataset-id> input/freesurfer
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| `save_tck` | boolean | `false` | If `true`, save each segmented tract as an individual TCK file in `tracts_tck/` |
+| `save_tck` | boolean | `false` | If `true`, save each segmented tract as an individual TCK file in `tracts_tck/tcks/` |
 
 ## Output
 
@@ -99,7 +99,7 @@ Segmented tracts include: Arcuate, SLF 1/2/3, Uncinate, IFOF, Cingulum, Forceps 
 | Output | Datatype | Description |
 |--------|----------|-------------|
 | `classification` | `neuro/wmc` | Classification structure: `.mat` file, per-tract JSON files, VTK surfaces |
-| `tracts_tck/` | — | *(optional, `save_tck: true`)* One `.tck` file per named tract, all streamlines in RAS+ mm space |
+| `tracts_tck/` | `neuro/tcks` | *(optional, `save_tck: true`)* One `.tck` file per named tract in `tracts_tck/tcks/`, all streamlines in RAS+ mm space; `tracts_tck/tcks.json` lists each tract's name, file name and streamline count. Empty tracts are not written |
 
 ### Dependencies
 
